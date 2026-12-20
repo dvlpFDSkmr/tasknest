@@ -5,3 +5,9 @@ export type Task = {
     status: "PENDING" | "COMPLETED";
     createdAt: string // dates arrve in JSON format
 }
+
+export type Role = "ADMIN" | "MEMBER";
+export type TokenPayload = {
+  userId: number;
+  role: Role;
+};

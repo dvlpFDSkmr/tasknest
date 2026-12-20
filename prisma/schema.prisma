@@ -29,7 +29,7 @@ model Task {
 
 model User {
   id        Int      @id @default(autoincrement())
-  // Inserting a duplicate makes Prisma throw errorP2002, which an API would turn into a 409 Conflict
+  // Inserting a duplicate makes Prisma throw error P2002, which an API would turn into a 409 Conflict
   email     String   @unique
   password  String // bcrypt HASH only — never a plain password
   role      Role     @default(MEMBER)

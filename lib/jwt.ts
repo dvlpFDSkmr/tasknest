@@ -15,9 +15,25 @@ function getJwtSecret(): string {
   return secret;
 }
 
-// signToken , create a real token for the admin, and decode its payload to prove anyone can read it.
+// signToken, CREATING A JWT, can also be decoded
 export function signToken(payload: TokenPayload): string {
   // jwt.sign adds iat (issued-at) automatically and exp because of expiresIn
   //  default algorithm is HS256
   return jwt.sign(payload, getJwtSecret(), { expiresIn: TOKEN_MAX_AGE_SEC });
+}
+
+// VERFYING A TOKEN & testing with valid , tampered(touched) and an expired token
+// jwt.decode only reads the payload and doesn't check the signature. Anyone could forge a token. Always verify .
+export function verifyToken(token: string): TokenPayload | null {
+  try {
+    const decoded = jwt.verify(token, getJwtSecret()) as jwt.JwtPayload & TokenPayload;
+    return { userId: decoded.userId, role: decoded.role };
+  } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      console.log("[auth] token expired at", error.expiredAt);
+    } else {
+      console.log("[auth] token invalid");
+    }
+    return null;
+  }
 }

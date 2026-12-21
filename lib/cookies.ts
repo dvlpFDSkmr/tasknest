@@ -6,24 +6,23 @@ const isProduction = process.env.NODE_ENV === "production";
 
 export function buildAuthCookie(token: string): string {
   const parts = [
-    `${AUTH_COOKIE} = ${token}`,
+    `${AUTH_COOKIE}=${token}`,
     "Path=/",
     "HttpOnly", // js can not read this
-    "SameSite=Lex",
+    "SameSite=Lax",
     `Max-Age=${TOKEN_MAX_AGE_SEC}`,
   ];
   // local dev uses http, for production we have to push secure
   if (isProduction) parts.push("Secure");
-  return parts.join(", ");
+  return parts.join("; ");
 }
 
 // for clearning the cookie its done by sending max-age = 0
 // The server can't delete a cookie directly; it asks the browser to replace it with one that expires immediately.
 export function buildClearCookie(): string {
-  // clear cookie
-  const parts = [`${AUTH_COOKIE} =`, "Path=/", "HttpOnly", "SameSite=Lex", `Max-Age=0`];
+  const parts = [`${AUTH_COOKIE}=`, "Path=/", "HttpOnly", "SameSite=Lax", "Max-Age=0"];
   if (isProduction) parts.push("Secure");
-  return parts.join(", ");
+  return parts.join("; ");
 }
 
 // clear cookie and setcookie must have same path

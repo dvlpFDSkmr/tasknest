@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { sendError } from "@/lib/validation";
 import { buildClearCookie } from "@/lib/cookies";
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     // 405 : method not allowed

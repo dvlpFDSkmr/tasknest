@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "../styles/Login.module.css";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -51,6 +52,7 @@ export default function LoginPage() {
         </button>
       </form>
       {error && <p className={styles.error}>{error}</p>}
+      <p>New to TaskNest? <Link href="/register">Create an account</Link></p>
     </main>
   );
 }

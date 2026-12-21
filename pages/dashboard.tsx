@@ -5,12 +5,14 @@ import { useRouter } from "next/router";
 import type { Task } from "../types/types";
 import { TaskList } from "@/components/TaskList";
 
+type Filter = "ALL" | "PENDING" | "COMPLETED";
 
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<Currentuser | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [error, setError] = useState<string>("");
+  const [filter, setFilter] = useState<Filter>("ALL");
 
   useEffect(() => {
     async function loadUser() {
@@ -54,6 +56,7 @@ export default function DashboardPage() {
   }
 
   const pendingTasksCount = tasks.filter((task) => task.status === "PENDING").length;
+  const visibleTasks = tasks.filter((task) => filter === "ALL" || task.status === filter);
 
   return (
     <main className="container">
@@ -74,7 +77,23 @@ export default function DashboardPage() {
         {tasks.length} tasks & pending : {pendingTasksCount}
       </p>
       {error && <p className="error">{error}</p>}
-      <TaskList tasks={tasks}/>
+      <p>
+        Show:{" "}
+        <p>
+          Show:{" "}
+          <button onClick={() => setFilter("ALL")} disabled={filter === "ALL"}>
+            All
+          </button>{" "}
+          <button onClick={() => setFilter("PENDING")} disabled={filter === "PENDING"}>
+            Pending
+          </button>{" "}
+          <button onClick={() => setFilter("COMPLETED")} disabled={filter === "COMPLETED"}>
+            Completed
+          </button>
+        </p>
+        {/* Pending and Completed: same pattern */}
+      </p>
+      <TaskList tasks={visibleTasks} />
     </main>
   );
 }

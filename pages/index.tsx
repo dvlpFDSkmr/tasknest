@@ -5,7 +5,8 @@ export default function HomePage() {
       <h1>TaskNest</h1>
       <p>A simple task manager for learning full-stack development.</p>
       <p>
-        <Link href="/login">Log in</Link> · <Link href="/dashboard">Go to dashboard</Link>
+        <Link href="/register">Create account</Link> · <Link href="/login">Log in</Link> ·{" "}
+        <Link href="/dashboard">Go to dashboard</Link>
       </p>
     </main>
   );

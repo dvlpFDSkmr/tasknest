@@ -17,16 +17,16 @@ async function main() {
 
   // An ADMIN
   await prisma.user.upsert({
-    where: { email: "admin@tasknet.dev" },
+    where: { email: "admin@tasknest.dev" },
     update: { password: adminHash, role: "ADMIN" }, // hash stored not actual password
-    create: { email: "admin@tasknet.dev", password: adminHash, role: "ADMIN" },
+    create: { email: "admin@tasknest.dev", password: adminHash, role: "ADMIN" },
   });
 
   // A USER
   await prisma.user.upsert({
-    where: { email: "dev@tasknet.dev" },
+    where: { email: "dev@tasknest.dev" },
     update: { password: memberHash, role: "MEMBER" }, // hash stored not actual password
-    create: { email: "dev@tasknet.dev", password: adminHash, role: "MEMBER" },
+    create: { email: "dev@tasknest.dev", password: adminHash, role: "MEMBER" },
   });
 
   console.log("Seeded admin@tasknest.dev (ADMIN) and dev@tasknest.dev (MEMBER)");

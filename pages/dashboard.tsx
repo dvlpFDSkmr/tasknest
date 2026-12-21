@@ -2,10 +2,15 @@ import Link from "next/link";
 import type { Currentuser } from "@/types/types";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import type { Task } from "../types/types";
+import { TaskList } from "@/components/TaskList";
+
 
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<Currentuser | null>(null);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [error, setError] = useState<string>("");
 
   useEffect(() => {
     async function loadUser() {
@@ -16,7 +21,16 @@ export default function DashboardPage() {
       }
 
       const data = await response.json();
-      setUser(data);
+      setUser(data.user);
+
+      const taskResponse = await fetch("/api/tasks", { credentials: "include" });
+      const taskData = await taskResponse.json();
+
+      if (!taskResponse.ok) {
+        setError(taskData.error ?? "No tasks found");
+        return;
+      }
+      setTasks(taskData.tasks);
     }
 
     loadUser();
@@ -39,6 +53,8 @@ export default function DashboardPage() {
     );
   }
 
+  const pendingTasksCount = tasks.filter((task) => task.status === "PENDING").length;
+
   return (
     <main className="container">
       <nav className="nav">
@@ -54,6 +70,11 @@ export default function DashboardPage() {
 
       <h1>Dashboard</h1>
       <p>Welcome! {user.email}</p>
+      <p>
+        {tasks.length} tasks & pending : {pendingTasksCount}
+      </p>
+      {error && <p className="error">{error}</p>}
+      <TaskList tasks={tasks}/>
     </main>
   );
 }

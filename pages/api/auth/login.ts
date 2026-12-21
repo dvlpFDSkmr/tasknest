@@ -35,12 +35,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     res.setHeader("Set-Cookie", buildAuthCookie(token));
 
     return res.status(200).json({
-      id: user.id,
-      email: user.email,
-      role: user.role,
+      user: { id: user.id, email: user.email, role: user.role },
     });
   } catch (error) {
     console.error("[api/auth/login]", error);
-    return sendError(res, 500, "Something wend wrong");
+    return sendError(res, 500, "Something went wrong");
   }
 }

@@ -4,20 +4,32 @@ import styles from "../styles/Login.module.css";
 export default function LoginPage() {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
 
   async function handleSubmitEvent(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError("");
+    setLoading(true);
 
-    const response = await fetch("./api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include", // tells the browser to send and accept authentication data
-      body: JSON.stringify({ email, password }),
-    });
+    try {
+      const response = await fetch("./api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include", // tells the browser to send and accept authentication data
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await response.json();
 
-    const data = await response.json();
-
-    console.log(response.status, data);
+      if (!response.ok) {
+        setError(data.error ?? "Error Failed");
+        return;
+      }
+    } catch {
+      setError("Could not reach server");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -31,8 +43,11 @@ export default function LoginPage() {
         <label htmlFor="password">password</label>
         <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
 
-        <button type="submit">Log in</button>
+        <button type="submit" disabled={loading}>
+          {!loading ? "Log in" : "Logging in..."}
+        </button>
       </form>
+      {error && <p className={styles.error}>{error}</p>}
     </main>
   );
 }

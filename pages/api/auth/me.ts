@@ -15,8 +15,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Next.js parses the incoming Cookie header into the req.cookies object
   const token = req.cookies[AUTH_COOKIE];
   // only logged in users has the auth cookie
-  console.log("cookies:", req.cookies);
-  console.log("payload:", token ? verifyToken(token) : "no token");
   if (!token) {
     // 401 : Unauthorized access
     return sendError(res, 401, "You must be logged in");

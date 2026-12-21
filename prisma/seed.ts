@@ -26,7 +26,7 @@ async function main() {
   await prisma.user.upsert({
     where: { email: "dev@tasknest.dev" },
     update: { password: memberHash, role: "MEMBER" }, // hash stored not actual password
-    create: { email: "dev@tasknest.dev", password: adminHash, role: "MEMBER" },
+    create: { email: "dev@tasknest.dev", password: memberHash, role: "MEMBER" },
   });
 
   console.log("Seeded admin@tasknest.dev (ADMIN) and dev@tasknest.dev (MEMBER)");

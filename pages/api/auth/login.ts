@@ -1,7 +1,10 @@
+import { signToken } from "@/lib/jwt";
+import { buildAuthCookie } from "@/lib/cookies";
 import { verifyPassword } from "@/lib/password";
 import { prisma } from "@/lib/prisma";
 import { isNonEmptyString, sendError } from "@/lib/validation";
 import type { NextApiRequest, NextApiResponse } from "next";
+import { use } from "react";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
@@ -28,6 +31,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // 401 : Unauthorized HTTP error
       return sendError(res, 401, "Invalid email or password");
     }
+
+    const token = signToken({userId : user.id, role : user.role});
+    res.setHeader("Set-Cookie", buildAuthCookie(token))
 
     return res.status(200).json({
       id: user.id,

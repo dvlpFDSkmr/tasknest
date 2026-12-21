@@ -22,6 +22,15 @@ export default function DashboardPage() {
     loadUser();
   }, [router]);
 
+  async function handleLogout() {
+    await fetch("api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    });
+
+    router.push("/login");
+  }
+
   if (!user) {
     return (
       <main className="container">
@@ -40,6 +49,7 @@ export default function DashboardPage() {
         <span>
           {user.email} ({user.role})
         </span>
+        <button onClick={handleLogout}>Log out</button>
       </nav>
 
       <h1>Dashboard</h1>

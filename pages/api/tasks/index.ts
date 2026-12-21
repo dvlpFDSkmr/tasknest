@@ -5,11 +5,15 @@ import { requireUser } from "@/lib/auth";
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
+    // user authentecation
     const user = await requireUser(req, res);
     if (!user) return;
 
     if (req.method === "GET") {
-      const tasks = await prisma.task.findMany({ orderBy: { createdAt: "desc" } });
+      const tasks = await prisma.task.findMany({
+        where: { userId: user.id }, // only my task
+        orderBy: { createdAt: "desc" },
+      });
       return res.status(200).json({ tasks });
     }
 
@@ -29,7 +33,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       const data = {
         title: title.trim(),
-        description: description.trim(),
+        description: (description ?? "").trim(),
+        userId: user.id,
       };
 
       const newTask = await prisma.task.create({ data });

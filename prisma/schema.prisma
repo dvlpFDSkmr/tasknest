@@ -25,13 +25,19 @@ model Task {
   description String     @default("")
   status      TaskStatus @default(PENDING)
   createdAt   DateTime   @default(now())
+
+  // every task an owner
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model User {
   id        Int      @id @default(autoincrement())
+  name      String   @default("")
   // Inserting a duplicate makes Prisma throw error P2002, which an API would turn into a 409 Conflict
   email     String   @unique
   password  String // bcrypt HASH only — never a plain password
   role      Role     @default(MEMBER)
   createdAt DateTime @default(now())
+  tasks     Task[]
 }

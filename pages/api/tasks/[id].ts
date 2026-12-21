@@ -12,6 +12,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
+    // authentecation
     const user = await requireUser(req, res);
     if (!user) return;
 
@@ -21,7 +22,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return sendError(res, 400, "Task ID must be a positive whole number");
     }
     const existingTask = await prisma.task.findUnique({ where: { id } });
-    if (!existingTask) {
+
+    // existing task must be mine
+    if (!existingTask || existingTask.userId !== user.id) {
       return res.status(404).json({ error: `Task not found` });
     }
 

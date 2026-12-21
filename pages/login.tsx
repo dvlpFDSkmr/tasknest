@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "../styles/Login.module.css";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string>("");
@@ -25,6 +27,7 @@ export default function LoginPage() {
         setError(data.error ?? "Error Failed");
         return;
       }
+      router.push("/dashboard");
     } catch {
       setError("Could not reach server");
     } finally {

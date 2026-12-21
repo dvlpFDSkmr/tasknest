@@ -18,6 +18,7 @@ export function buildAuthCookie(token: string): string {
 }
 
 // for clearning the cookie its done by sending max-age = 0
+// The server can't delete a cookie directly; it asks the browser to replace it with one that expires immediately.
 export function buildClearCookie(): string {
   // clear cookie
   const parts = [`${AUTH_COOKIE} =`, "Path=/", "HttpOnly", "SameSite=Lex", `Max-Age=0`];

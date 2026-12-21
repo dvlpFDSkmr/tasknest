@@ -1,0 +1,42 @@
+
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #8adfb0;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 1px solid #000000;
+  background-color: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card input,
+.card button {
+  padding: 8px;
+}
+
+.card button {
+  color: white;
+  background-color: #2563eb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+.error {
+  color: red;
+  background: #fef3f2;
+  padding: 8px;
+  border-radius: 4px;
+  margin: 0;
+}

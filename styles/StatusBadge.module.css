@@ -9,9 +9,11 @@
 .PENDING {
   background-color: #fff4d6;
   color: #9a6700;
+  border: 1px solid #9a6700;
 }
 
 .COMPLETED {
   background-color: #e6f4ea;
   color: green;
+  border: 1px solid green;
 }

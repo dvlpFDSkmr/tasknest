@@ -4,7 +4,8 @@
 }
 
 .list li {
-  border: 1px solid black;
+  border: 2px solid rgb(91, 77, 242);
+  border-radius: 5px;
   padding: 12px;
   margin-bottom: 10px;
 }

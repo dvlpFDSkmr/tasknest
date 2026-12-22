@@ -54,20 +54,26 @@ export default function DashboardPage() {
   return (
     <main className="container">
       <nav className={styles.nav}>
-        <strong>TaskNest</strong>
+        <strong className={styles.brand}>TaskNest</strong>
+
         <Link href="/dashboard">Dashboard</Link>
-        <Link href="/tasks/new">New task</Link>
+        <Link href="/tasks/new">+ New Task</Link>
+
         {user.role === "ADMIN" && <Link href="/members">Members</Link>}
+
         <span className={styles.spacer} />
-        <span>
-          {user.email} ({user.role})
+
+        <span className={styles.email}>
+          {user.email}
+          <small> ({user.role})</small>
         </span>
+
         <button onClick={handleLogout}>Log out</button>
       </nav>
 
       <h1>Dashboard</h1>
       <p>Welcome, {user.name || user.email}!</p>
-      <p className={styles.email}>{user.email}</p>
+      <h3>{user.email}</h3>
 
       <div className={styles.stats}>
         <div className={styles.stat}>

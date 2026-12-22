@@ -1,13 +1,13 @@
 body {
-  background-color: lightgray;
+  background-color: rgb(212, 166, 166);
   margin: 0;
 }
 
 .container {
-  width: 95vw;
+  width: 90vw;
   margin: 30px auto;
   padding: 20px 30px;
-  background-color: white;
+  background-color: rgb(209, 250, 206);
   border: 1px solid black;
 }
 

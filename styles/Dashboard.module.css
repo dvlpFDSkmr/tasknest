@@ -16,7 +16,7 @@
 }
 
 .email {
-  color: green;
+  color: rgb(110, 224, 110);
   font-size: 20px;
   font-style: italic;
   margin-top: 0;
@@ -56,4 +56,37 @@
 .filters button:disabled {
   background-color: blue;
   color: white;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 12px 20px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: lightblue;
+}
+
+.brand {
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+
+.nav button {
+  padding: 6px 12px;
+  cursor: pointer;
 }

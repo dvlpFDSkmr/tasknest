@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import type { Task } from "@/types/types";
@@ -28,6 +29,26 @@ export default function Taskdeatil() {
     loadtask();
   }, [router, router.isReady, id]);
 
+  async function toggleStatus() {
+    if (!task) return;
+    const nextStatus = task.status === "PENDING" ? "COMPLETED" : "PENDING";
+
+    const response = await fetch(`/api/tasks/${task.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ status: nextStatus }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      setError(data.error ?? "Could not change status");
+      return;
+    }
+    setError("");
+    setTask(data.task);
+  }
+
   if (!router.isReady) {
     return (
       <main className="container">
@@ -38,9 +59,22 @@ export default function Taskdeatil() {
 
   return (
     <main className="container">
-      <p>
-        Task ID from the URL: <strong>{id}</strong>
-      </p>
+      <Link href="/dashboard">← Back to dashboard</Link>
+      {error && <p className="error">{error}</p>}
+      {!task && !error && <p>Loading…</p>}
+      {task && (
+        <>
+          <h1>{task.title}</h1>
+          <p>
+            Status: <strong>{task.status}</strong>
+          </p>
+          <p>{task.description || "No description."}</p>
+          <p>
+            Task #{task.id} · created {new Date(task.createdAt).toLocaleString()}
+          </p>
+            <button onClick={toggleStatus}>Mark as {task.status === "PENDING" ? "COMPLETED" : "PENDING"}</button>
+        </>
+      )}
     </main>
   );
 }

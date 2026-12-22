@@ -1,16 +1,16 @@
-import type { NextApiResponse, NextApiRequest } from "next";
+import type { NextApiRequest, NextApiResponse } from "next";
 import { getCurrentUser } from "./auth";
 import { sendError } from "./validation";
 import type { Currentuser } from "../types/types";
 
-// handler is actual nextjs api handler
 export type Handler = (req: NextApiRequest, res: NextApiResponse) => Promise<void> | void;
 
-// handler is passe and returned from miidleware type
-export type Middleare = (handler: Handler) => Handler;
+export type Middleware = (handler: Handler) => Handler;
 
-// receives handler and returns a new async (req, res) => {…} wrapper.
-export const withLogger: Middleare = (handler) => {
+// A request that withAuth has identified carries the user
+export type AuthedRequest = NextApiRequest & { user?: Currentuser };
+
+export const withLogger: Middleware = (handler) => {
   return async (req, res) => {
     const start = Date.now();
     console.log(`→ ${req.method} ${req.url}`);
@@ -19,19 +19,26 @@ export const withLogger: Middleare = (handler) => {
   };
 };
 
-export type AuthedRequest = NextApiRequest & { user?: Currentuser };
-
-export const withAuth: Middleare = (handler) => {
+export const withAuth: Middleware = (handler) => {
   return async (req, res) => {
     const user = await getCurrentUser(req);
     if (!user) {
-      return sendError(res, 401, "You must me logged in");
+      return sendError(res, 401, "You must be logged in");
     }
-
-    // (req as AuthedRequest) tells TypeScript “trust me, this request may have a user property”. withAuth guarantees it's set before the handler runs.
     (req as AuthedRequest).user = user;
     await handler(req, res);
   };
 };
 
-// withAdmin . It reads the user that withAuth attached: (req as AuthedRequest).user
+export const withAdmin: Middleware = (handler) => {
+  return async (req, res) => {
+    const user = (req as AuthedRequest).user;
+    if (!user) {
+      return sendError(res, 401, "You must be logged in");
+    }
+    if (user.role !== "ADMIN") {
+      return sendError(res, 403, "Only admins can do this");
+    }
+    await handler(req, res);
+  };
+};

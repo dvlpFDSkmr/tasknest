@@ -1,85 +1,64 @@
-import { prisma } from "@/lib/prisma";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { sendError, isNonEmptyString, isValidStatus, parsedTaskId } from "@/lib/validation";
-import { requireUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { withLogger, withAuth, type AuthedRequest } from "@/lib/middleware";
+import { sendError, parsedTaskId, isNonEmptyString, isValidStatus } from "@/lib/validation";
 
 const ALLOWED = ["GET", "PUT", "PATCH", "DELETE"];
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (!req.method || !ALLOWED.includes(req.method)) {
-    res.setHeader("Allow", "GET, PUT, PATCH, DELETE");
-    return res.status(405).json({ error: `Method : ${req.method} not allowed` });
+async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!ALLOWED.includes(req.method ?? "")) {
+    res.setHeader("Allow", ALLOWED.join(", "));
+    return sendError(res, 405, `Method ${req.method} not allowed`);
   }
 
+  // withAuth already found the user and attached it to req
+  const user = (req as AuthedRequest).user;
+  if (!user) return sendError(res, 401, "You must be logged in");
+
   try {
-    // authentecation
-    const user = await requireUser(req, res);
-    if (!user) return;
-
     const id = parsedTaskId(req.query.id);
-    // handles, negative, 0 and non-integer/factional
-    if (id === null) {
-      return sendError(res, 400, "Task ID must be a positive whole number");
-    }
-    const existingTask = await prisma.task.findUnique({ where: { id } });
+    if (id === null) return sendError(res, 400, "Task ID must be a positive whole number");
 
-    // existing task must be mine
-    if (!existingTask || existingTask.userId !== user.id) {
-      return res.status(404).json({ error: `Task not found` });
+    // the task must exist AND belong to this user
+    const existing = await prisma.task.findUnique({ where: { id } });
+    if (!existing || existing.userId !== user.id) {
+      return sendError(res, 404, "Task not found");
     }
 
     if (req.method === "GET") {
-      return res.status(200).json({ existingTask });
+      return res.status(200).json({ task: existing });
     }
 
     if (req.method === "PUT") {
       const { title, description, status } = req.body ?? {};
-      if (!isNonEmptyString(title)) {
-        return sendError(res, 400, "Title can not be empty");
-      }
-
+      if (!isNonEmptyString(title)) return sendError(res, 400, "Title is required");
+      if (typeof description !== "string") return sendError(res, 400, "Description must be text");
       if (!isValidStatus(status)) {
-        return sendError(res, 400, "Status must be Pending or Completed");
+        return sendError(res, 400, "Status must be PENDING or COMPLETED");
       }
-
-      if (typeof description !== "string") {
-        return sendError(res, 400, "Description must be text");
-      }
-
-      const data = {
-        title: title.trim(),
-        description: description.trim(),
-        status,
-      };
-
-      const updatedTask = await prisma.task.update({ where: { id }, data });
-
-      // 200 ok : GET, PUT, PATCH, DELETE
-      return res.status(200).json({ updatedTask });
+      const task = await prisma.task.update({
+        where: { id },
+        data: { title: title.trim(), description: description.trim(), status },
+      });
+      return res.status(200).json({ task });
     }
 
     if (req.method === "PATCH") {
       const { status } = req.body ?? {};
       if (!isValidStatus(status)) {
-        return sendError(res, 400, "Status must be Pending or Completed");
+        return sendError(res, 400, "Status must be PENDING or COMPLETED");
       }
-
-      const patchedTask = await prisma.task.update({
-        where: { id },
-        data: { status },
-      });
-
-      // 200 ok : GET, PUT, PATCH, DELETE
-      return res.status(200).json({ patchedTask });
+      const task = await prisma.task.update({ where: { id }, data: { status } });
+      return res.status(200).json({ task });
     }
 
-    if (req.method === "DELETE") {
-      await prisma.task.delete({ where: { id } });
-      // returns body of which task got deleted
-      return res.status(200).json({ message: "Task deleted", task: existingTask });
-    }
+    // DELETE
+    await prisma.task.delete({ where: { id } });
+    return res.status(200).json({ message: "Task deleted", task: existing });
   } catch (error) {
-    console.error("[api/tasks]", error);
+    console.error("[api/tasks/[id]]", error);
     return sendError(res, 500, "Something went wrong");
   }
 }
+
+export default withLogger(withAuth(handler));

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import type { Task } from "@/types/types";
+import StatusBadge from "@/components/StatusBadge";
 
 export default function Taskdeatil() {
   const router = useRouter();
@@ -57,7 +58,7 @@ export default function Taskdeatil() {
       credentials: "include",
     });
     const data = await response.json();
-    
+
     if (!response.ok) {
       setError(data.error ?? "Could not delete task");
       return;
@@ -82,7 +83,7 @@ export default function Taskdeatil() {
         <>
           <h1>{task.title}</h1>
           <p>
-            Status: <strong>{task.status}</strong>
+           <p>Status: <StatusBadge status={task.status} /></p>
           </p>
           <p>{task.description || "No description."}</p>
           <p>

@@ -1,0 +1,18 @@
+.members {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.members li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid #e3e7ef;
+  border-radius: 10px;
+}
+.members strong {
+  flex: 1;
+  font-weight: 600;
+}

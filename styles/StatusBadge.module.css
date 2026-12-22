@@ -1,0 +1,15 @@
+.PENDING,
+.COMPLETED {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.PENDING {
+  background: #fff1d6;
+  color: #8a5400;
+}
+.COMPLETED {
+  background: #dff5e8;
+  color: #0c6a43;
+}

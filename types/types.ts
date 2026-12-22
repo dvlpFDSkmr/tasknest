@@ -17,3 +17,10 @@ export type Currentuser = {
   email: string;
   role: Role;
 };
+
+export type Member = {
+  id: number;
+  name: string;
+  email: string;
+  createdAt: string;
+};

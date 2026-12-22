@@ -19,7 +19,7 @@ export async function getCurrentUser(req: NextApiRequest): Promise<Currentuser |
 
   return prisma.user.findUnique({
     where: { id: payload.userId },
-    select: { id: true, email: true, role: true },
+    select: { id: true, name: true, email: true, role: true },
   });
 }
 

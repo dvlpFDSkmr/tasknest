@@ -1,34 +1,59 @@
 .nav {
   display: flex;
-  gap: 18px;
+  gap: 15px;
   align-items: center;
-  font-size: 15px;
-  border-bottom: 1px solid #e3e7ef;
-  padding-bottom: 16px;
+  background-color: black;
+  color: white;
+  padding: 12px 15px;
 }
-.nav strong {
-  font-size: 18px;
-  color: #2457c5;
+
+.nav a {
+  color: white;
 }
-.nav span {
-  color: #5c6678;
-}
-.nav .spacer {
+
+.spacer {
   flex: 1;
 }
 
-/* The disabled filter button is the selected one */
-.filters {
+.email {
+  color: green;
+  font-size: 20px;
+  font-style: italic;
+  margin-top: 0;
+}
+
+.stats {
   display: flex;
-  gap: 8px;
-  margin: 20px 0 12px;
+  gap: 15px;
+  margin: 20px 0;
 }
+
+.stat {
+  flex: 1;
+  padding: 15px;
+  border: 2px solid black;
+  background-color: lightblue;
+}
+
+.pending {
+  background-color: yellow;
+}
+
+.number {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.label {
+  margin: 0;
+}
+
 .filters button {
-  border-radius: 20px;
+  margin-right: 5px;
 }
+
 .filters button:disabled {
-  background: #2457c5;
-  border-color: #2457c5;
+  background-color: blue;
   color: white;
-  cursor: default;
 }

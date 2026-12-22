@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import type { Task } from "@/types/types";
 import StatusBadge from "@/components/StatusBadge";
+import styles from "@/styles/TaskDetail.module.css";
 
 export default function Taskdeatil() {
   const router = useRouter();
@@ -82,15 +83,25 @@ export default function Taskdeatil() {
       {task && (
         <>
           <h1>{task.title}</h1>
-          <p>
-           <p>Status: <StatusBadge status={task.status} /></p>
+          <p className={styles.status}>
+            Status: <StatusBadge status={task.status} />
           </p>
           <p>{task.description || "No description."}</p>
           <p>
             Task #{task.id} · created {new Date(task.createdAt).toLocaleString()}
           </p>
-          <button onClick={toggleStatus}>Mark as {task.status === "PENDING" ? "COMPLETED" : "PENDING"}</button>{" "}
-          <Link href={`/tasks/${task.id}/edit`}>Edit</Link> <button onClick={handleDelete}>Delete</button>
+
+          <div className={styles.actions}>
+            <button className={styles.toggle} onClick={toggleStatus}>
+              Mark as {task.status === "PENDING" ? "COMPLETED" : "PENDING"}
+            </button>
+            <Link className={styles.edit} href={`/tasks/${task.id}/edit`}>
+              Edit
+            </Link>
+            <button className={styles.delete} onClick={handleDelete}>
+              Delete
+            </button>
+          </div>
         </>
       )}
     </main>

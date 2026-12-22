@@ -66,10 +66,19 @@ export default function DashboardPage() {
       </nav>
 
       <h1>Dashboard</h1>
-      <p>Welcome, {user.email}!</p>
-      <p>
-        {tasks.length} tasks · {pendingCount} pending
-      </p>
+      <p>Welcome, {user.name || user.email}!</p>
+      <p className={styles.email}>{user.email}</p>
+
+      <div className={styles.stats}>
+        <div className={styles.stat}>
+          <p className={styles.number}>{tasks.length}</p>
+          <p className={styles.label}>Total tasks</p>
+        </div>
+        <div className={`${styles.stat} ${styles.pending}`}>
+          <p className={styles.number}>{pendingCount}</p>
+          <p className={styles.label}>Pending</p>
+        </div>
+      </div>
       {error && <p className="error">{error}</p>}
 
       <p className={styles.filters}>

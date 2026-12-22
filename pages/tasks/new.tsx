@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React, { useState } from "react";
-import type { Task } from "@/types/types";
+import styles from "@/styles/TaskForm.module.css";
+import type { Task } from "../../types/types";
 
 export default function NewTaskPage() {
   const [title, setTitle] = useState("");
@@ -12,6 +13,7 @@ export default function NewTaskPage() {
     event.preventDefault();
     setError("");
     setCreated(null);
+
     const response = await fetch("/api/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -32,13 +34,18 @@ export default function NewTaskPage() {
     <main className="container">
       <Link href="/dashboard">← Back to dashboard</Link>
       <h1>New task</h1>
-      <form className="form" onSubmit={handleSubmit}>
+
+      <form className={styles.form} onSubmit={handleSubmit}>
         <label htmlFor="title">Title</label>
         <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
+
         <label htmlFor="description">Description</label>
-        <textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)} />
-        <button type="submit">Create task</button>
+        <textarea id="description" value={description}
+          onChange={(e) => setDescription(e.target.value)} />
+
+        <button type="submit" className="primary">Create task</button>
       </form>
+
       {error && <p className="error">{error}</p>}
       {created && (
         <p className="success">

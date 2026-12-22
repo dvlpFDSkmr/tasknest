@@ -14,8 +14,9 @@ export type TokenPayload = {
 
 export type Currentuser = {
   id: number;
+  name: string;
   email: string;
-  role: Role;
+  role: "ADMIN" | "MEMBER";
 };
 
 export type Member = {

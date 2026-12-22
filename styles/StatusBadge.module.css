@@ -1,15 +1,17 @@
-.PENDING,
-.COMPLETED {
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+.PENDING, .COMPLETED {
+  float: right;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: bold;
 }
+
 .PENDING {
-  background: #fff1d6;
-  color: #8a5400;
+  background-color: #fff4d6;
+  color: #9a6700;
 }
+
 .COMPLETED {
-  background: #dff5e8;
-  color: #0c6a43;
+  background-color: #e6f4ea;
+  color: green;
 }

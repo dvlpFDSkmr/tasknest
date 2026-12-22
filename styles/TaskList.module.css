@@ -1,28 +1,14 @@
 .list {
   list-style: none;
-  margin: 16px 0 0;
   padding: 0;
 }
+
 .list li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: center;
-  padding: 14px 16px;
+  border: 1px solid black;
+  padding: 12px;
   margin-bottom: 10px;
-  border: 1px solid #e3e7ef;
-  border-radius: 10px;
 }
-.list li:hover {
-  border-color: #a9bdea;
-}
-.list strong {
-  flex: 1;
-  font-weight: 600;
-}
+
 .list p {
-  width: 100%;
-  margin: 0;
-  font-size: 14px;
-  color: #5c6678;
+  margin: 6px 0 0 0;
 }

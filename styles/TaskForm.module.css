@@ -1,0 +1,23 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+}
+
+.form label {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.form input, .form textarea, .form select {
+  padding: 6px;
+  margin-bottom: 12px;
+}
+
+.form textarea {
+  height: 80px;
+}
+
+.form button {
+  width: 130px;
+}

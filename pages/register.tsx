@@ -1,32 +1,33 @@
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-import styles from "../styles/Login.module.css";
+import { useRouter } from "next/router";
 import Link from "next/link";
+import styles from "@/styles/Login.module.css";
 
 export default function RegisterPage() {
   const router = useRouter();
-  const [name, setName] = useState<string>("");
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>("");
-  const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  async function handleSubmitEvent(e: React.SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
     setError("");
 
+    // checked in the browser, before any request
     if (password !== confirmPassword) {
       setError("Passwords do not match");
       return;
     }
 
+    setLoading(true);
     try {
-      const response = await fetch("api/auth/register", {
+      const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify({ name, email, password }), // no confirmPassword, no role
       });
       const data = await response.json();
 
@@ -36,7 +37,7 @@ export default function RegisterPage() {
       }
       router.push("/login");
     } catch {
-      setError("Could not reach server");
+      setError("Could not reach the server");
     } finally {
       setLoading(false);
     }
@@ -44,16 +45,16 @@ export default function RegisterPage() {
 
   return (
     <main className={styles.page}>
-      <form className={styles.card} onSubmit={handleSubmitEvent}>
+      <form className={styles.card} onSubmit={handleSubmit}>
         <h1>Sign Up to TaskNest</h1>
+
         <label htmlFor="name">Name</label>
         <input id="name" value={name} onChange={(e) => setName(e.target.value)} />
 
         <label htmlFor="email">Email</label>
-        <input id="email" type="text" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
-        {/* htmlfor : clicking on password auto focuses on password */}
-        <label htmlFor="password">password</label>
+        <label htmlFor="password">Password</label>
         <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
 
         <label htmlFor="confirmPassword">Confirm password</label>
@@ -65,11 +66,14 @@ export default function RegisterPage() {
         />
 
         <button type="submit" disabled={loading}>
-          {!loading ? "Sign Up" : "Signing you in..."}
+          {loading ? "Signing up…" : "Sign Up"}
         </button>
+
+        {error && <p className={styles.error}>{error}</p>}
+        <p>
+          Already have an account? <Link href="/login">Log in</Link>
+        </p>
       </form>
-      {error && <p className={styles.error}>{error}</p>}
-      <p>Already have an account? <Link href="/login">Log in</Link></p>
     </main>
   );
 }

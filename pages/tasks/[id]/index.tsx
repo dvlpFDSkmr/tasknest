@@ -49,6 +49,22 @@ export default function Taskdeatil() {
     setTask(data.task);
   }
 
+  async function handleDelete() {
+    if (!task || !window.confirm(`Delete "${task.title}"?`)) return;
+
+    const response = await fetch(`/api/tasks/${task.id}`, {
+      method: "DELETE",
+      credentials: "include",
+    });
+    const data = await response.json();
+    
+    if (!response.ok) {
+      setError(data.error ?? "Could not delete task");
+      return;
+    }
+    router.push("/dashboard");
+  }
+
   if (!router.isReady) {
     return (
       <main className="container">
@@ -72,7 +88,8 @@ export default function Taskdeatil() {
           <p>
             Task #{task.id} · created {new Date(task.createdAt).toLocaleString()}
           </p>
-            <button onClick={toggleStatus}>Mark as {task.status === "PENDING" ? "COMPLETED" : "PENDING"}</button>
+          <button onClick={toggleStatus}>Mark as {task.status === "PENDING" ? "COMPLETED" : "PENDING"}</button>{" "}
+          <Link href={`/tasks/${task.id}/edit`}>Edit</Link> <button onClick={handleDelete}>Delete</button>
         </>
       )}
     </main>

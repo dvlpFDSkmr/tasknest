@@ -24,3 +24,28 @@ body {
 .nav .spacer {
   flex: 1;
 }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 420px;
+}
+.form input,
+.form textarea,
+.form select {
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+.form textarea {
+  min-height: 80px;
+}
+.form button {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 8px 14px;
+}
+.success {
+  color: #0c6a43;
+}
